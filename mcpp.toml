@@ -10,7 +10,7 @@ description = "QR code and barcode generation, declarative HuxerUI views, and mu
 [package.metadata.huxerui]
 library   = "HuxerUI::QRCode"
 name      = "qrcode"
-id        = "org.huxerui.qrcode"
+id        = "org.huxerui.lib.qrcode"
 namespace = "huxerui::qrcode"
 
 [dependencies]
