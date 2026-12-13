@@ -14,14 +14,15 @@ using namespace huxerui;
 using namespace huxerui::qrcode;
 
 void CheckPaint(const Symbol& symbol, int width, int height) {
-  PaintSequence sequence;
-  PaintContext paint(sequence, {0, 0, static_cast<float>(width), static_cast<float>(height)});
+  // The SDK pinned by CI predates the rename to Drawing.
+  decltype(RenderNode::content) drawing;
+  PaintContext paint(drawing, {0, 0, static_cast<float>(width), static_cast<float>(height)});
   qrcode::detail::PaintSymbol(paint, {static_cast<float>(width), static_cast<float>(height)},
                              symbol, Color::Black(), Color::White());
   paint.Finish();
-  CHECK(sequence.Commands().size() > 1);
+  CHECK(drawing.Commands().size() > 1);
   GrayImage image{width, height, std::vector<std::uint8_t>(static_cast<std::size_t>(width) * height, 127)};
-  for(const auto& command : sequence.Commands()) {
+  for(const auto& command : drawing.Commands()) {
     const auto& rect = std::get<DrawRectCommand>(command);
     CHECK(rect.rect.x >= 0 && rect.rect.y >= 0);
     CHECK(rect.rect.x + rect.rect.width <= width);
