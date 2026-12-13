@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: HuxerUI/HuxerUI
-          ref: cadb1696cfa7b87d9d2d316b3ecba07b85a46962
+          ref: 539c2b87d78e77e509725a70d9cfaef973c4a10f
           path: .cache/HuxerUI
       - name: Configure views and preview
         run: cmake -S . -B build -DHUXERUI_HOME="${{ github.workspace }}/.cache/HuxerUI" -DHUXERUI_QRCODE_BUILD_TESTS=ON -DHUXERUI_BUILD_TESTING_LIBRARY=ON -DHUXERUI_QRCODE_BUILD_EXAMPLES=ON

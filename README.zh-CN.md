@@ -65,7 +65,7 @@ auto results = DecodeAll({rgba_bytes, width, height, PixelFormat::RGBA8, row_str
 
 ## 构建与测试
 
-需要 CMake 3.20+ 和 C++20；视图组件还需要 HuxerUI 源码或 SDK。已验证的框架版本为 `cadb1696cfa7b87d9d2d316b3ecba07b85a46962`。
+需要 CMake 3.20+ 和 C++20。视图组件还需要 HuxerUI 源码或 SDK。视图测试依赖 [HuxerUI 提交 539c2b8](https://github.com/HuxerUI/HuxerUI/commit/539c2b87d78e77e509725a70d9cfaef973c4a10f) 引入的 `huxerui::Drawing`。
 
 ```sh
 cmake -S . -B build -DHUXERUI_HOME=/path/to/HuxerUI \

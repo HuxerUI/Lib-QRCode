@@ -103,7 +103,7 @@ Pixels must be top-down with positive dimensions and a nonnegative row stride; z
 
 ## Build and test
 
-Requires CMake 3.20+ and C++20. The view component uses HuxerUI source or SDK; the verified framework revision is `cadb1696cfa7b87d9d2d316b3ecba07b85a46962`.
+Requires CMake 3.20+ and C++20. The view component uses HuxerUI source or SDK. The view tests require `huxerui::Drawing`, introduced in [HuxerUI commit 539c2b8](https://github.com/HuxerUI/HuxerUI/commit/539c2b87d78e77e509725a70d9cfaef973c4a10f).
 
 ```sh
 cmake -S . -B build -DHUXERUI_HOME=/path/to/HuxerUI \

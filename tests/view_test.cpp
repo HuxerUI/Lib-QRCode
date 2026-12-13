@@ -14,8 +14,7 @@ using namespace huxerui;
 using namespace huxerui::qrcode;
 
 void CheckPaint(const Symbol& symbol, int width, int height) {
-  // The SDK pinned by CI predates the rename to Drawing.
-  decltype(RenderNode::content) drawing;
+  Drawing drawing;
   PaintContext paint(drawing, {0, 0, static_cast<float>(width), static_cast<float>(height)});
   qrcode::detail::PaintSymbol(paint, {static_cast<float>(width), static_cast<float>(height)},
                              symbol, Color::Black(), Color::White());
