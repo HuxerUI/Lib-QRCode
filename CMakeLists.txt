@@ -9,12 +9,13 @@ option(HUXERUI_QRCODE_BUILD_VIEW "Build the HuxerUI QRCode and Barcode component
 option(HUXERUI_QRCODE_BUILD_TESTS "Build barcode tests" OFF)
 option(HUXERUI_QRCODE_BUILD_EXAMPLES "Build the barcode preview demo" OFF)
 include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
-if(HUXERUI_PROJECT_PLAN_ONLY)
-    return()
-endif()
 
 if(HUXERUI_QRCODE_BUILD_VIEW)
-    huxerui_add_library(huxerui_qrcode SOURCES src/codec.cpp src/qrcode.cpp)
+    huxerui_add_library(huxerui_qrcode
+        SOURCES src/codec.cpp src/qrcode.cpp
+        PUBLIC_INCLUDES
+            "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+            "$<INSTALL_INTERFACE:include>")
 else()
     add_library(huxerui_qrcode STATIC src/codec.cpp)
 endif()
@@ -47,9 +48,6 @@ _huxerui_qrcode_add_zxing()
 
 set_target_properties(huxerui_qrcode PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
 target_compile_features(huxerui_qrcode PUBLIC cxx_std_20)
-target_include_directories(huxerui_qrcode PUBLIC
-    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
-    "$<INSTALL_INTERFACE:include>")
 target_link_libraries(huxerui_qrcode PRIVATE ZXing::ZXing)
 target_compile_options(huxerui_qrcode PRIVATE
     "$<$<CXX_COMPILER_ID:MSVC>:/utf-8;/W4;/permissive->"

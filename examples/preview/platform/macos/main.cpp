@@ -1,3 +1,5 @@
 #include <huxerui/app.h>
 
-int main() { return huxerui::RunApplication(); }
+int main() {
+  return huxerui::RunApplication();
+}

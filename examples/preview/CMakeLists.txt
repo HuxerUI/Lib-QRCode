@@ -7,39 +7,42 @@ endif()
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
     project(example_qrcode VERSION 0.1.1 LANGUAGES NONE)
     include("${CMAKE_CURRENT_SOURCE_DIR}/HuxerUIProject.cmake")
-    if(HUXERUI_PROJECT_PLAN_ONLY)
-        return()
-    endif()
     set(HUXERUI_QRCODE_BUILD_VIEW ON CACHE BOOL "" FORCE)
     set(HUXERUI_QRCODE_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
     add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../.." "${CMAKE_BINARY_DIR}/lib-qrcode")
 endif()
 
 set(_preview_sources src/app.cpp src/application.cpp)
-set(_preview_resource_args)
-if(NOT HUXERUI_LIBRARY_GRAPH_ONLY)
-    if(ANDROID AND HUXERUI_ANDROID_RESOURCE_OUTPUT_ROOT)
-        list(APPEND _preview_resource_args RESOURCE_OUTPUT_DIRECTORY
-            "${HUXERUI_ANDROID_RESOURCE_OUTPUT_ROOT}/${ANDROID_ABI}")
-    endif()
-    if(WIN32)
-        list(APPEND _preview_sources platform/windows/main.cpp)
-    elseif(APPLE AND NOT IOS)
-        list(APPEND _preview_sources platform/macos/main.cpp)
-    elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
-        list(APPEND _preview_sources platform/linux/main.cpp)
-    elseif(EMSCRIPTEN)
-        list(APPEND _preview_sources platform/web/main.cpp)
-    endif()
+if(WIN32)
+    file(GLOB APP_PLATFORM_SOURCE_FILES CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/windows/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/windows/*.cc"
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/windows/*.cxx")
+    list(APPEND _preview_sources ${APP_PLATFORM_SOURCE_FILES})
+elseif(APPLE AND NOT IOS)
+    file(GLOB APP_PLATFORM_SOURCE_FILES CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/macos/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/macos/*.cc"
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/macos/*.cxx")
+    list(APPEND _preview_sources ${APP_PLATFORM_SOURCE_FILES})
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    file(GLOB APP_PLATFORM_SOURCE_FILES CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/linux/*.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/linux/*.cc"
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/linux/*.cxx")
+    list(APPEND _preview_sources ${APP_PLATFORM_SOURCE_FILES})
 endif()
 
 huxerui_add_app(example_qrcode
     SOURCES ${_preview_sources}
-    RESOURCES "${CMAKE_CURRENT_SOURCE_DIR}/resources"
-    RESOURCE_NAMESPACE qrcode_preview
-    ${_preview_resource_args}
     BUNDLE_NAME "Lib-QRCode Preview"
     BUNDLE_IDENTIFIER "org.huxerui.lib.qrcode.preview")
+huxerui_add_resources(example_qrcode
+    ROOT resources
+    NAMESPACE qrcode_preview)
+if(COMMAND huxerui_configure_project_app)
+    huxerui_configure_project_app(example_qrcode)
+endif()
 huxerui_use_library(example_qrcode TARGET HuxerUI::QRCode)
 if(NOT HUXERUI_LIBRARY_GRAPH_ONLY)
     target_compile_options(example_qrcode PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/utf-8;/W4;/permissive->")
