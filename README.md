@@ -14,6 +14,13 @@ QR codes and barcodes for [HuxerUI](https://github.com/HuxerUI/HuxerUI): generat
 
 The shared codec and views use no platform-specific APIs. The CI configuration covers standalone codecs on Linux, macOS, and Windows, view tests on Windows, and Android and iOS Simulator preview builds. See the [preview guide](examples/preview/README.md) for mobile verification and its scope.
 
+## Showcase
+
+![A boarding pass displays the same flight and seat in QR Code, Aztec and PDF417. Decoding each symbol returns HX218-SFO-JFK-14A.](docs/showcase/boarding-pass.webp)
+
+Open **Boarding pass** in the [preview](examples/preview) and switch between **QR Code**, **Aztec** and **PDF417**.
+Choose **Decode pass** to read the pixels back and verify that all three symbols carry `HX218-SFO-JFK-14A`.
+
 ## Add to a HuxerUI app
 
 ```cmake
