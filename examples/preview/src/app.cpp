@@ -264,11 +264,7 @@ View PreviewApp() {
                   .suggested_name = "huxerui-code.svg",
                   .filter = {.name = "SVG image", .extensions = {"svg"}, .content_types = {"image/svg+xml"}},
                 });
-                const bool saved = [](const auto& outcome) {
-                  if constexpr (requires { outcome.saved; }) return outcome.saved;
-                  else return outcome;
-                }(result);
-                status = saved ? "SVG exported." : "SVG export canceled or unavailable.";
+                status = result.saved ? "SVG exported." : "SVG export canceled or unavailable.";
                 failed = false;
               }
             } catch(const std::exception& error) {
